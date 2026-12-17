@@ -305,9 +305,9 @@ python -m http.server --directory dist 8000
 
 ## 📄 Licença
 
-- Código-fonte: **MIT**
-- Conteúdo de regras: **Open Game License (OGL)** ou licença específica do sistema
-- Ferramenta de revisão: **MIT** (pode ser removida sem afetar o projeto principal)
+- **Código-fonte** (aplicação, scripts e ferramenta de revisão): **MIT** — veja [LICENSE](LICENSE)
+- **Conteúdo de regras** (`src/content/`): **Open Game License 1.0a** — veja [OGL.txt](OGL.txt), que inclui o texto da licença e a declaração de atribuição
+- Marcas e nomes como "Pathfinder", "Paizo" e "Era da Mana" pertencem a seus respectivos detentores; este projeto não é afiliado nem endossado pela Paizo Inc. ou pela Wizards of the Coast.
 
 ## 🤝 Contribuindo
 
