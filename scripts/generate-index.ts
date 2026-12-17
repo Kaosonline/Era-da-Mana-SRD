@@ -1,4 +1,4 @@
-import { readdir, readFile } from 'fs/promises';
+import { readdir, readFile, stat } from 'fs/promises';
 import { join, relative, extname, basename, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { writeFile } from 'fs/promises';
@@ -10,7 +10,6 @@ interface ContentIndexItem {
   id: string;
   category: string;
   title: string;
-  path: string;
   subcategory?: string;
   spellLevel?: number;
   spellSchool?: string;
@@ -172,7 +171,12 @@ async function walkDir(dir: string, basePath: string = dir): Promise<Array<{ id:
       if (entry.isDirectory()) {
         const subItems = await walkDir(fullPath, basePath);
         items = [...items, ...subItems];
-      } else if (entry.isFile() && extname(entry.name) === '.md') {
+      } else if (extname(entry.name) === '.md') {
+        // Dirent.isFile() retorna false para reparse points (ex.: placeholders
+        // de sincronização em nuvem); stat() classifica corretamente.
+        if (!(await stat(fullPath)).isFile()) {
+          throw new Error(`Entrada .md não é um arquivo regular: ${fullPath}`);
+        }
         const content = await readFile(fullPath, 'utf-8');
         const title = getTitle(content);
         const pathParts = relative(basePath, dir).split(/[\\/]/);
@@ -184,6 +188,7 @@ async function walkDir(dir: string, basePath: string = dir): Promise<Array<{ id:
     }
   } catch (error) {
     console.error(`Erro ao ler diretório ${dir}:`, error);
+    throw error;
   }
 
   return items;
@@ -212,7 +217,6 @@ async function generateIndex() {
         id: item.id,
         category: item.category,
         title: item.title,
-        path: item.path,
       };
       if (item.subcategory) base.subcategory = item.subcategory;
 
@@ -239,68 +243,12 @@ async function generateIndex() {
       return base;
     });
 
-    const tsOutputFile = join(__dirname, '..', 'src', 'utils', 'contentIndex.ts');
-    const indexJson = JSON.stringify(indexItems);
-    const categoryJson = JSON.stringify(
-      categories.reduce((acc, cat) => {
-        acc[cat] = indexItems.filter(i => i.category === cat);
-        return acc;
-      }, {} as Record<string, ContentIndexItem[]>)
-    );
-
-    const tsContent = `// Este arquivo é gerado automaticamente por scripts/generate-index.ts
-// Não edite manualmente - suas mudanças serão sobrescritas
-
-export interface ContentIndexItem {
-  id: string;
-  category: string;
-  title: string;
-  path: string;
-  subcategory?: string;
-  spellLevel?: number;
-  spellSchool?: string;
-  spellCastingTime?: string;
-  spellDuration?: string;
-  spellClasses?: Array<{ className: string; level: number }>;
-  featType?: string;
-  hasPrerequisites?: boolean;
-}
-
-export const contentIndex: ContentIndexItem[] = JSON.parse(${JSON.stringify(indexJson)});
-
-export const contentIndexByCategory: Record<string, ContentIndexItem[]> = JSON.parse(${JSON.stringify(categoryJson)});
-
-export const categories = ${JSON.stringify(categories, null, 2)};
-
-export function getItemById(id: string): ContentIndexItem | undefined {
-  return contentIndex.find(item => item.id === id);
-}
-
-export function getItemsByCategory(category: string): ContentIndexItem[] {
-  return contentIndexByCategory[category.toLowerCase()] || [];
-}
-
-export function getItemByTitle(title: string): ContentIndexItem | undefined {
-  const normalizedTitle = title.toLowerCase().trim();
-  return contentIndex.find(item => item.title.toLowerCase().trim() === normalizedTitle);
-}
-
-export function searchItems(query: string): ContentIndexItem[] {
-  const normalized = query.toLowerCase().trim();
-  return contentIndex.filter(item => 
-    item.id.toLowerCase().includes(normalized) || 
-    item.title.toLowerCase().includes(normalized)
-  );
-}
-`;
-
-    await writeFile(tsOutputFile, tsContent);
-    console.log(`✓ Índice TypeScript gerado: ${indexItems.length} itens em ${categories.length} categorias`);
-
+    // Apenas o JSON é gerado: o índice é carregado em runtime via fetch
+    // (dataLoader), sem embutir uma cópia no bundle.
     const jsonOutputFile = join(__dirname, '..', 'public', 'content-index.json');
     const jsonContent = JSON.stringify({ items: indexItems });
     await writeFile(jsonOutputFile, jsonContent);
-    console.log(`✓ Índice JSON gerado: ${jsonContent.length} bytes`);
+    console.log(`✓ Índice JSON gerado: ${indexItems.length} itens em ${categories.length} categorias, ${jsonContent.length} bytes`);
 
   } catch (error) {
     console.error('Erro ao gerar índice:', error);

@@ -1,5 +1,5 @@
 {
-  "name": "taskflow",
+  "name": "era-da-mana-srd",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -13,13 +13,9 @@
     "import-equipamentos": "tsx scripts/import-equipamentos.ts"
   },
   "dependencies": {
-    "@bdliyq/opencode-rate-limit-retry": "^1.0.3",
-    "marked": "^18.0.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^7.13.2",
-    "supermemory": "^4.21.1",
-    "vite-plugin-pwa": "^1.2.0"
+    "react-router-dom": "^7.13.2"
   },
   "devDependencies": {
     "@types/node": "^25.5.2",
@@ -28,6 +24,7 @@
     "@vitejs/plugin-react": "^4.2.1",
     "tsx": "^4.21.0",
     "typescript": "^5.2.2",
-    "vite": "^5.0.8"
+    "vite": "^5.0.8",
+    "vite-plugin-pwa": "^1.2.0"
   }
 }

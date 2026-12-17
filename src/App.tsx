@@ -291,15 +291,15 @@ function ContentRoute({
     }
   }
   
+  const tabId = item ? `${item.category}/${item.id}` : null;
+
+  useEffect(() => {
+    if (tabId) setActiveTab(tabId);
+  }, [tabId]);
+
   if (!item) {
     return <Navigate to="/" replace />;
   }
-
-  const tabId = `${item.category}/${item.id}`;
-
-  useEffect(() => {
-    setActiveTab(tabId);
-  }, [tabId]);
 
   const itemsInCategory = allItems
     .filter(i => i.category === item.category)

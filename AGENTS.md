@@ -25,10 +25,9 @@ O usuário se comunica em português, e o conteúdo do projeto é em português,
 ## Geração de Índice (Crítico)
 
 O script `generate-index` escaneia todos os arquivos `.md` em `src/content/` e gera:
-- `src/utils/contentIndex.ts` — Índice TypeScript usado pela aplicação
-- `public/content-index.json` — Índice JSON para produção
+- `public/content-index.json` — Índice JSON carregado em runtime pela aplicação (`src/utils/dataLoader.ts`)
 
-**⚠️ Não edite `src/utils/contentIndex.ts` manualmente** — ele é gerado automaticamente.
+**⚠️ Não edite `public/content-index.json` manualmente** — ele é gerado automaticamente.
 
 ---
 
@@ -96,7 +95,7 @@ Para buscar informações de regras, use **d20pfsrd.com** ou **aonprd.com** como
 
 ## Restrições
 
-- Nunca edite `src/utils/contentIndex.ts` diretamente.
+- Nunca edite `public/content-index.json` diretamente.
 - Sempre rode `npm run generate-index` após modificar arquivos em `src/content/`.
 - Nunca adicione ou remova arquivos `.md` sem atualizar o índice.
 - Sempre siga os padrões de formatação descritos acima.
@@ -122,7 +121,7 @@ Para buscar informações de regras, use **d20pfsrd.com** ou **aonprd.com** como
 
 ### Erros de TypeScript
 **Sintoma:** Build falha com erros de tipos.
-**Solução:** Verifique se `src/utils/contentIndex.ts` foi gerado corretamente. Se não, execute `npm run generate-index` novamente.
+**Solução:** Verifique se `public/content-index.json` foi gerado corretamente. Se não, execute `npm run generate-index` novamente e rode `npx tsc --noEmit`.
 
 ### Conteúdo não aparece na aplicação
 **Sintoma:** Arquivos `.md` existem mas não são exibidos.

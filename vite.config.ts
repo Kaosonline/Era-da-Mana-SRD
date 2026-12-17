@@ -36,7 +36,32 @@ export default defineConfig({
       workbox: {
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json}'],
+        // Conteúdo (chunks por categoria + índice) fica fora do precache:
+        // entra no cache em runtime conforme é acessado.
+        globIgnores: ['**/content-*.js', '**/content-index.json'],
         runtimeCaching: [
+          {
+            urlPattern: /^.*\/assets\/content-.*\.js$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'content-chunks',
+              expiration: {
+                maxEntries: 32,
+                maxAgeSeconds: 60 * 60 * 24 * 30
+              }
+            }
+          },
+          {
+            urlPattern: /^.*\/content-index\.json$/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'content-index',
+              expiration: {
+                maxEntries: 1,
+                maxAgeSeconds: 60 * 60 * 24 * 7
+              }
+            }
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'CacheFirst',

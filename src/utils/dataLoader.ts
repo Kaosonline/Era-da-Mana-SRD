@@ -11,6 +11,42 @@ const contentModuleCache = new Map<string, string>();
 
 let indexCache: ContentItem[] | null = null;
 
+// Mapas de busca rápida sobre o índice já carregado (primeiro item vence,
+// mesma semântica do antigo contentIndex.ts gerado).
+let indexByTitle = new Map<string, ContentItem>();
+let indexById = new Map<string, ContentItem>();
+
+function buildIndexLookups(items: ContentItem[]): void {
+  indexByTitle = new Map();
+  indexById = new Map();
+  for (const item of items) {
+    if (item.title) {
+      const key = item.title.toLowerCase().trim();
+      if (!indexByTitle.has(key)) indexByTitle.set(key, item);
+    }
+    if (item.id && !indexById.has(item.id)) {
+      indexById.set(item.id, item);
+    }
+  }
+}
+
+export function getCachedItemByTitle(title: string): ContentItem | undefined {
+  return indexByTitle.get(title.toLowerCase().trim());
+}
+
+export function getCachedItemById(id: string): ContentItem | undefined {
+  return indexById.get(id);
+}
+
+export function findFirstItemMatching(query: string): ContentItem | undefined {
+  const normalized = query.toLowerCase().trim();
+  if (!normalized || !indexCache) return undefined;
+  return indexCache.find(item =>
+    item.id.toLowerCase().includes(normalized) ||
+    item.title.toLowerCase().includes(normalized)
+  );
+}
+
 /**
  * Constrói o caminho do módulo para um item de conteúdo
  * Tenta várias normalizações do ID para encontrar o arquivo correspondente
@@ -67,6 +103,7 @@ export async function loadContentIndex(): Promise<ContentItem[]> {
     }
 
     indexCache = data.items as ContentItem[];
+    buildIndexLookups(indexCache);
     return indexCache;
   } catch (error) {
     console.error('Erro ao carregar índice JSON:', error);
@@ -127,6 +164,8 @@ export async function loadContentItem(category: string, id: string, subcategory?
  */
 export function clearContentCache(): void {
   indexCache = null;
+  indexByTitle = new Map();
+  indexById = new Map();
   contentModuleCache.clear();
 }
 

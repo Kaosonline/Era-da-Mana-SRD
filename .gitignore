@@ -71,10 +71,8 @@ __pycache__/
 
 # Auto-generated content
 public/content-index.json
-src/utils/contentIndex.ts
 
 # Package management
-package-lock.json
 pnpm-lock.yaml
 yarn.lock
 

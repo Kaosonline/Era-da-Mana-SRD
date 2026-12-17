@@ -387,7 +387,8 @@ function ContentArticle({ item }: { item: ContentItem }) {
   const navigate = useNavigate();
   const contentBodyRef = useRef<HTMLDivElement>(null);
 
-  const favorite = useMemo(() => isFavorite(item.id), [item.id, isFavorite]);
+  const favoriteKey = `${item.category}/${item.id}`;
+  const favorite = useMemo(() => isFavorite(favoriteKey), [favoriteKey, isFavorite]);
 
   useEffect(() => {
     if (item.content) {
@@ -473,7 +474,7 @@ function ContentArticle({ item }: { item: ContentItem }) {
         <h1 className="content-title" style={{ marginRight: '8px' }}>{item.title}</h1>
         <button
           className="favorite-btn"
-          onClick={() => toggleFavorite(item.id)}
+          onClick={() => toggleFavorite(favoriteKey)}
           aria-label={favorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
           title="Favoritos"
           aria-pressed={favorite}

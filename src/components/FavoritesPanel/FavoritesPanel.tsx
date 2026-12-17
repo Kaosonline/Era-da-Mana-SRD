@@ -16,7 +16,7 @@ export function FavoritesPanel({ allItems, isOpen, onClose }: FavoritesPanelProp
   const [localFavorites, setLocalFavorites] = useState<ContentItem[]>([]);
 
   useEffect(() => {
-    const items = allItems.filter(item => favorites.includes(item.id));
+    const items = allItems.filter(item => favorites.includes(`${item.category}/${item.id}`));
     setLocalFavorites(items.sort((a, b) => a.title.localeCompare(b.title)));
   }, [favorites, allItems]);
 
@@ -25,9 +25,9 @@ export function FavoritesPanel({ allItems, isOpen, onClose }: FavoritesPanelProp
     onClose();
   }, [navigate, onClose]);
 
-  const handleRemove = useCallback((e: React.MouseEvent, id: string) => {
+  const handleRemove = useCallback((e: React.MouseEvent, key: string) => {
     e.stopPropagation();
-    removeFavorite(id);
+    removeFavorite(key);
   }, [removeFavorite]);
 
   if (!isOpen) return null;
@@ -49,7 +49,7 @@ export function FavoritesPanel({ allItems, isOpen, onClose }: FavoritesPanelProp
           ) : (
             localFavorites.map(item => (
               <div
-                key={item.id}
+                key={`${item.category}/${item.id}`}
                 className="favorite-item"
                 onClick={() => handleNavigate(item)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleNavigate(item); } }}
@@ -62,7 +62,7 @@ export function FavoritesPanel({ allItems, isOpen, onClose }: FavoritesPanelProp
                 </div>
                 <button
                   className="remove-favorite-btn"
-                  onClick={(e) => handleRemove(e, item.id)}
+                  onClick={(e) => handleRemove(e, `${item.category}/${item.id}`)}
                   aria-label="Remover dos favoritos"
                 >
                   ✕

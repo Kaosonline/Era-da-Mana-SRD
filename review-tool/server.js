@@ -326,36 +326,6 @@ app.get('/api/categories', (req, res) => {
   }
 });
 
-// Rota: buscar todos os arquivos em todas as categorias (para link modal)
-app.get('/api/search-all', (req, res) => {
-  try {
-    const files = indexer.getFilesByCategory('*'); // All files
-    const allFiles = [];
-    
-    // Group by category
-    const byCategory = {};
-    for (const file of Object.values(indexer.index.files)) {
-      if (!byCategory[file.category]) byCategory[file.category] = [];
-      byCategory[file.category].push(file);
-    }
-    
-    for (const [category, catFiles] of Object.entries(byCategory)) {
-      for (const file of catFiles) {
-        allFiles.push({
-          id: file.id,
-          filename: `${file.id}.md`,
-          category: file.category,
-          snippet: ''
-        });
-      }
-    }
-
-    res.json(allFiles);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
 // Rota: buscar todos os arquivos com conteúdo completo (para link modal)
 app.get('/api/search-all-full', (req, res) => {
   try {
@@ -443,7 +413,7 @@ process.on('SIGINT', () => {
   process.exit(0);
 });
 
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(PORT, '127.0.0.1', () => {
   console.log(`\n========================================`);
   console.log(`  Ferramenta de Revisão de Traduções`);
   console.log(`  Acesse: http://localhost:${PORT}`);

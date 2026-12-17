@@ -2,10 +2,10 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from '
 
 interface FavoritesContextType {
   favorites: string[];
-  isFavorite: (id: string) => boolean;
-  toggleFavorite: (id: string) => void;
-  addFavorite: (id: string) => void;
-  removeFavorite: (id: string) => void;
+  isFavorite: (key: string) => boolean;
+  toggleFavorite: (key: string) => void;
+  addFavorite: (key: string) => void;
+  removeFavorite: (key: string) => void;
 }
 
 const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined);
@@ -16,7 +16,12 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<string[]>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      return stored ? JSON.parse(stored) : [];
+      if (!stored) return [];
+      const parsed: unknown = JSON.parse(stored);
+      if (!Array.isArray(parsed)) return [];
+      // Chaves antigas (só o id, sem '/') são descartadas: ids podem se
+      // repetir entre categorias e não há como saber a categoria original.
+      return parsed.filter((f): f is string => typeof f === 'string' && f.includes('/'));
     } catch {
       return [];
     }
@@ -30,20 +35,22 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     }
   }, [favorites]);
 
-  const isFavorite = (id: string) => favorites.includes(id);
+  // As chaves são `${category}/${id}` (ex.: "magias/bleed"), pois o mesmo
+  // id pode existir em categorias diferentes.
+  const isFavorite = (key: string) => favorites.includes(key);
 
-  const toggleFavorite = (id: string) => {
+  const toggleFavorite = (key: string) => {
     setFavorites(prev =>
-      prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id]
+      prev.includes(key) ? prev.filter(f => f !== key) : [...prev, key]
     );
   };
 
-  const addFavorite = (id: string) => {
-    setFavorites(prev => prev.includes(id) ? prev : [...prev, id]);
+  const addFavorite = (key: string) => {
+    setFavorites(prev => prev.includes(key) ? prev : [...prev, key]);
   };
 
-  const removeFavorite = (id: string) => {
-    setFavorites(prev => prev.filter(f => f !== id));
+  const removeFavorite = (key: string) => {
+    setFavorites(prev => prev.filter(f => f !== key));
   };
 
   return (

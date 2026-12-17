@@ -1,5 +1,5 @@
 
-import { getItemByTitle, getItemById, searchItems } from './contentIndex';
+import { getCachedItemByTitle, getCachedItemById, findFirstItemMatching } from './dataLoader';
 
 // Cache para resultados de parsing
 const parseCache = new Map<string, string>();
@@ -164,17 +164,17 @@ export function parseMarkdown(markdown: string, category?: string): string {
       return `/${slug}${hashPart}`;
     }
 
-    const item = getItemByTitle(pathPart);
+    const item = getCachedItemByTitle(pathPart);
     if (item) {
       return `/${item.category}/${item.id}${hashPart}`;
     }
-    const byId = getItemById(pathPart);
+    const byId = getCachedItemById(pathPart);
     if (byId) {
       return `/${byId.category}/${byId.id}${hashPart}`;
     }
-    const searchResults = searchItems(pathPart);
-    if (searchResults.length > 0) {
-      return `/${searchResults[0].category}/${searchResults[0].id}${hashPart}`;
+    const firstMatch = findFirstItemMatching(pathPart);
+    if (firstMatch) {
+      return `/${firstMatch.category}/${firstMatch.id}${hashPart}`;
     }
     const cat = category || '';
     const slug = pathPart.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
