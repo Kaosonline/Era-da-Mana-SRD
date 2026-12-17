@@ -194,12 +194,37 @@ async function walkDir(dir: string, basePath: string = dir): Promise<Array<{ id:
   return items;
 }
 
+// Contagem independente de .md: readdir com nomes simples + stat(),
+// sem depender de Dirent (isFile() retorna false em reparse points).
+async function countMarkdownFiles(dir: string): Promise<number> {
+  let count = 0;
+  const entries = await readdir(dir);
+  for (const name of entries) {
+    const fullPath = join(dir, name);
+    const stats = await stat(fullPath);
+    if (stats.isDirectory()) {
+      count += await countMarkdownFiles(fullPath);
+    } else if (stats.isFile() && extname(name) === '.md') {
+      count += 1;
+    }
+  }
+  return count;
+}
+
 async function generateIndex() {
   try {
     console.log('Gerando índice de conteúdo...');
 
     const contentDir = join(__dirname, '..', 'src', 'content');
     const rawItems = await walkDir(contentDir);
+
+    const markdownFileCount = await countMarkdownFiles(contentDir);
+    if (markdownFileCount !== rawItems.length) {
+      throw new Error(
+        `Divergência na contagem de arquivos .md: contagem independente encontrou ${markdownFileCount} arquivos, ` +
+          `mas walkDir retornou ${rawItems.length} itens. Índice não será gerado.`
+      );
+    }
 
     const grouped: Record<string, typeof rawItems> = {};
     for (const item of rawItems) {
