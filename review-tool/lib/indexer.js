@@ -314,7 +314,7 @@ class Indexer {
       const chokidar = require('chokidar');
       
       this.watcher = chokidar.watch(this.contentDir, {
-        ignored: /(^|[\/\\])\../,
+        ignored: /(^|[/\\])\../,
         persistent: true,
         ignoreInitial: true,
         awaitWriteFinish: {

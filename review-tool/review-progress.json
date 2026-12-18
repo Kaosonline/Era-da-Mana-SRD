@@ -35,13 +35,6 @@
     "condições/stunned": "approved",
     "condições/unconscious": "approved",
     "regras/atributos": "approved",
-    "magias/Abadar's Truthtelling": "approved",
-    "magias/Abeyance": "approved",
-    "magias/Ablative Sphere": "approved",
-    "magias/Ablative Barrier": "approved",
-    "magias/Aboleth's Lung": "approved",
-    "magias/Absolution": "approved",
-    "magias/Absorb Rune I": "approved",
     "regras/cobertura": "approved",
     "regras/climax": "approved",
     "regras/capacidade-de-carga": "approved",
@@ -265,7 +258,14 @@
     "equipamentos/tridente": "approved",
     "equipamentos/zarabatana": "approved",
     "equipamentos/martelo-leve": "approved",
-    "equipamentos/Desarmado": "approved"
+    "equipamentos/Desarmado": "approved",
+    "magias/toque-da-verdade": "approved",
+    "magias/suspensao": "approved",
+    "magias/barreira-ablativa": "approved",
+    "magias/esfera-cristalina": "approved",
+    "magias/branquias": "approved",
+    "magias/absolvicao": "approved",
+    "magias/absorver-runa": "approved"
   },
   "lastCategory": "talentos"
 }

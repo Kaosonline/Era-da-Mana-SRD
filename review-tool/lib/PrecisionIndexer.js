@@ -149,7 +149,7 @@ class PrecisionIndexer {
    */
   flattenMetadata(metadata) {
     const tokens = [];
-    for (const [key, value] of Object.entries(metadata)) {
+    for (const value of Object.values(metadata)) {
       if (value) {
         tokens.push(this.normalizeText(value));
         tokens.push(...this.tokenize(value));

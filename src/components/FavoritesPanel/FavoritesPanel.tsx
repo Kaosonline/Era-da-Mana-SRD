@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useFavorites } from '../../contexts/FavoritesContext';
 import type { ContentItem } from '../../types/content';
@@ -13,12 +13,13 @@ interface FavoritesPanelProps {
 export function FavoritesPanel({ allItems, isOpen, onClose }: FavoritesPanelProps) {
   const { favorites, removeFavorite } = useFavorites();
   const navigate = useNavigate();
-  const [localFavorites, setLocalFavorites] = useState<ContentItem[]>([]);
 
-  useEffect(() => {
-    const items = allItems.filter(item => favorites.includes(`${item.category}/${item.id}`));
-    setLocalFavorites(items.sort((a, b) => a.title.localeCompare(b.title)));
-  }, [favorites, allItems]);
+  const localFavorites = useMemo(
+    () => allItems
+      .filter(item => favorites.includes(`${item.category}/${item.id}`))
+      .sort((a, b) => a.title.localeCompare(b.title)),
+    [favorites, allItems]
+  );
 
   const handleNavigate = useCallback((item: ContentItem) => {
     navigate(`/${item.category}/${item.id}`);

@@ -2,7 +2,6 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const Indexer = require('./lib/indexer');
-const SearchEngine = require('./lib/searchEngine');
 const PrecisionIndexer = require('./lib/PrecisionIndexer');
 const PrecisionSearch = require('./lib/PrecisionSearch');
 
@@ -16,28 +15,6 @@ const CONTENT_DIR = path.join(__dirname, '..', 'src', 'content');
 const PROGRESS_FILE = path.join(__dirname, 'review-progress.json');
 const GLOBAL_CSS_PATH = path.join(__dirname, '..', 'src', 'styles', 'global.css');
 const VARIABLES_CSS_PATH = path.join(__dirname, '..', 'src', 'styles', 'variables.css');
-
-// Buscar arquivo recursivamente na pasta da categoria pelo ID
-function findFileRecursive(category, filename) {
-  function findInDir(dir) {
-    const items = fs.readdirSync(dir);
-    for (const item of items) {
-      const fullPath = path.join(dir, item);
-      const stat = fs.statSync(fullPath);
-      if (stat.isDirectory()) {
-        const found = findInDir(fullPath);
-        if (found) return found;
-      } else if (item === filename) {
-        return fullPath;
-      }
-    }
-    return null;
-  }
-  
-  const categoryDir = path.join(CONTENT_DIR, category);
-  if (!fs.existsSync(categoryDir)) return null;
-  return findInDir(categoryDir);
-}
 
 // Buscar arquivo pelo ID em qualquer subdiretório da categoria
 function findFileById(category, id) {
@@ -61,11 +38,10 @@ function findFileById(category, id) {
   return findInDir(categoryDir);
 }
 
-// Initialize search engines (both old and new)
+// Initialize search engines
 const indexer = new Indexer(CONTENT_DIR);
-const searchEngine = new SearchEngine(indexer);
 
-// New precision search
+// Precision search
 const precisionIndexer = new PrecisionIndexer(CONTENT_DIR);
 const precisionSearch = new PrecisionSearch(precisionIndexer);
 
@@ -331,7 +307,7 @@ app.get('/api/search-all-full', (req, res) => {
   try {
     const allFiles = [];
     
-    for (const [fileKey, file] of Object.entries(indexer.index.files)) {
+    for (const file of Object.values(indexer.index.files)) {
       const titles = [];
       const titleRegex = /^#{1,6}\s+(.+)$/gm;
       let match;

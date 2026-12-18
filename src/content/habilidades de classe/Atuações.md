@@ -107,4 +107,4 @@ Depende de componentes auditivos ou visuais (o personagem deve escolher qual usa
 
 **Pré-requisitos:** Inspirar Heroísmo, Performance Tranquilizante
 
-O personagem pode usar sua Atuação para criar um efeito equivalente a [Reviver os Mortos](Raise Dead.md) em uma criatura morta, usando o nível de Atuações como nível de conjurador. Usar essa habilidade requer 10 rodadas de atuação contínua, e o alvo deve estar a menos de 3 metros do personagem durante toda a Atuação. A balada fúnebre depende de componentes auditivos e visuais.
+O personagem pode usar sua Atuação para criar um efeito equivalente a [Reviver os Mortos](reviver-os-mortos.md) em uma criatura morta, usando o nível de Atuações como nível de conjurador. Usar essa habilidade requer 10 rodadas de atuação contínua, e o alvo deve estar a menos de 3 metros do personagem durante toda a Atuação. A balada fúnebre depende de componentes auditivos e visuais.

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- script de importação pontual: dados externos sem tipo */
 import { mkdir, writeFile } from "fs/promises";
 import { readFileSync, existsSync } from "fs";
 import { resolve, dirname } from "path";

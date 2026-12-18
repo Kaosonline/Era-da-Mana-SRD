@@ -222,22 +222,25 @@ Edite `src/styles/variables.css` (bloco `:root` para claro, `[data-theme="dark"]
 
 ## 🌐 Deploy
 
-### Netlify / Vercel
-- Conecte o repositório
-- Build command: `npm run build`
-- Output directory: `dist`
-- Framework preset: Vite
+O site é uma SPA com rotas como `/magias/abeyance`: o host **precisa** redirecionar rotas desconhecidas para `index.html`, senão recarregar uma página interna dá 404.
+
+### Netlify
+Só conectar o repositório — o `netlify.toml` já define build (`npm run build`), pasta (`dist`), o rewrite da SPA e os headers de cache (assets imutáveis; índice e service worker sempre revalidados).
+
+### Vercel
+Só conectar o repositório (preset Vite) — o `vercel.json` já define o rewrite da SPA e os headers de cache.
 
 ### GitHub Pages
 ```bash
 npm run build
 ```
-Envie a pasta `dist/` para o GitHub Pages.
+O GitHub Pages **não** tem rewrite: copie `dist/index.html` para `dist/404.html` antes de publicar (o Pages serve o 404 para rotas internas e a SPA assume). Se publicar em subpasta, ajuste `base` no `vite.config.ts` e `scope`/`start_url` do manifest PWA.
 
 ### Servidor próprio
 ```bash
 python -m http.server --directory dist 8000
 ```
+Em produção, use um servidor com fallback para `index.html` (ex.: nginx `try_files $uri /index.html`) e cache longo para `/assets/*`.
 
 ## 📦 Tecnologias
 

@@ -1,54 +1,48 @@
-
 import { getCachedItemByTitle, getCachedItemById, findFirstItemMatching } from './dataLoader';
+import { escapeHtml, formatInline } from './inlineMarkdown';
 
 // Cache para resultados de parsing
 const parseCache = new Map<string, string>();
-
-// Funções auxiliares de escape
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
-
-function escapeAttr(text: string): string {
-  return text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
 
 export function parseMarkdown(markdown: string, category?: string): string {
   const cacheKey = `${category || ''}|||${markdown}`;
   if (parseCache.has(cacheKey)) {
     return parseCache.get(cacheKey)!;
   }
-  
+
   // Pré-processamento 1: normalizar linhas com múltiplos campos **Campo**
   // Converte "**Campo1** valor1; **Campo2** valor2" em linhas separadas
-  const step1 = markdown.split('\n').map(line => {
-    if (!line.includes('**')) return line;
-    const parts = line.split(/(?<=; |  )\*\*/);
-    if (parts.length <= 1) return line;
-    return parts.map((part, idx) => {
-      if (idx === 0) return part;
-      return '**' + part;
-    }).join('\n');
-  }).join('\n');
+  const step1 = markdown
+    .split('\n')
+    .map((line) => {
+      if (!line.includes('**')) return line;
+      const parts = line.split(/(?<=; | {2})\*\*/);
+      if (parts.length <= 1) return line;
+      return parts
+        .map((part, idx) => {
+          if (idx === 0) return part;
+          return '**' + part;
+        })
+        .join('\n');
+    })
+    .join('\n');
 
   // Pré-processamento 2: transformar linhas que são apenas **SEÇÃO** em marcação especial
-  const preprocessed = step1.split('\n').map(line => {
-    const trimmed = line.trim();
-    const match = trimmed.match(/^\*\*([^*]+)\*\*$/);
-    if (match) {
-      const sectionName = match[1].trim();
-      const isDesc = sectionName.toUpperCase() === 'DESCRIÇÃO';
-      return `<p class="section-header${isDesc ? ' desc-header' : ''}">${escapeHtml(sectionName)}</p>`;
-    }
-    return line;
-  }).join('\n');
-  
-  let html = preprocessed;
+  const preprocessed = step1
+    .split('\n')
+    .map((line) => {
+      const trimmed = line.trim();
+      const match = trimmed.match(/^\*\*([^*]+)\*\*$/);
+      if (match) {
+        const sectionName = match[1].trim();
+        const isDesc = sectionName.toUpperCase() === 'DESCRIÇÃO';
+        return `<p class="section-header${isDesc ? ' desc-header' : ''}">${escapeHtml(sectionName)}</p>`;
+      }
+      return line;
+    })
+    .join('\n');
+
+  const html = preprocessed;
   const lines = html.split('\n');
   const result: string[] = [];
   let inUl = false;
@@ -89,7 +83,7 @@ export function parseMarkdown(markdown: string, category?: string): string {
         return;
       }
 
-      const separatorIdx = tableRows.findIndex(row => /^[\s|:-]+$/.test(row) && row.includes('-'));
+      const separatorIdx = tableRows.findIndex((row) => /^[\s|:-]+$/.test(row) && row.includes('-'));
       let headerRow: string;
       let bodyRows: string[];
 
@@ -101,19 +95,21 @@ export function parseMarkdown(markdown: string, category?: string): string {
         bodyRows = tableRows.slice(1);
       }
 
-      const headers = headerRow.split('|').filter(cell => cell.trim() !== '');
+      const headers = headerRow.split('|').filter((cell) => cell.trim() !== '');
 
       let thead = '';
       if (headers.length > 0) {
-        const headerCells = headers.map(cell => `<th>${processInlineFormatting(cell.trim())}</th>`).join('');
+        const headerCells = headers.map((cell) => `<th>${processInlineFormatting(cell.trim())}</th>`).join('');
         thead = `<thead><tr>${headerCells}</tr></thead>`;
       }
 
-      const tbodyRows = bodyRows.map(row => {
-        const cells = row.split('|').filter(cell => cell.trim() !== '');
-        const tds = cells.map(cell => `<td>${processInlineFormatting(cell.trim())}</td>`).join('');
-        return `<tr>${tds}</tr>`;
-      }).join('\n');
+      const tbodyRows = bodyRows
+        .map((row) => {
+          const cells = row.split('|').filter((cell) => cell.trim() !== '');
+          const tds = cells.map((cell) => `<td>${processInlineFormatting(cell.trim())}</td>`).join('');
+          return `<tr>${tds}</tr>`;
+        })
+        .join('\n');
 
       const tbody = tbodyRows ? `<tbody>${tbodyRows}</tbody>` : '';
 
@@ -137,7 +133,8 @@ export function parseMarkdown(markdown: string, category?: string): string {
   const resolveMdLink = (url: string): string => {
     const cleanUrl = url.replace(/\.md$/, '').replace(/\.mdx$/, '');
     const hashIdx = cleanUrl.indexOf('#');
-    const [pathPart, hashPart] = hashIdx !== -1 ? [cleanUrl.slice(0, hashIdx), cleanUrl.slice(hashIdx)] : [cleanUrl, ''];
+    const [pathPart, hashPart] =
+      hashIdx !== -1 ? [cleanUrl.slice(0, hashIdx), cleanUrl.slice(hashIdx)] : [cleanUrl, ''];
 
     if (pathPart.startsWith('/') || pathPart.startsWith('http') || pathPart.startsWith('#')) {
       return url;
@@ -155,12 +152,21 @@ export function parseMarkdown(markdown: string, category?: string): string {
           cat = '';
         }
       }
-      const fileName = segments.join('/').replace(/\.md$/, '').replace(/\.mdx$/, '').toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+      const fileName = segments
+        .join('/')
+        .replace(/\.md$/, '')
+        .replace(/\.mdx$/, '')
+        .toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^\w-]/g, '');
       return `/${cat}/${fileName}${hashPart}`;
     }
 
     if (pathPart.includes('/')) {
-      const slug = pathPart.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+      const slug = pathPart
+        .toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^\w-]/g, '');
       return `/${slug}${hashPart}`;
     }
 
@@ -177,49 +183,17 @@ export function parseMarkdown(markdown: string, category?: string): string {
       return `/${firstMatch.category}/${firstMatch.id}${hashPart}`;
     }
     const cat = category || '';
-    const slug = pathPart.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+    const slug = pathPart
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^\w-]/g, '');
     return `/${cat}/${slug}${hashPart}`;
   };
 
-  const processInlineFormatting = (text: string): string => {
-    let processed = escapeHtml(text);
-    // Strikethrough
-    processed = processed.replace(/~~(.*?)~~/g, '<del>$1</del>');
-    // Bold (asterisco e underscore)
-    processed = processed.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    processed = processed.replace(/\*(.*?)\*/g, '<em>$1</em>');
-    processed = processed.replace(/__(.*?)__/g, '<strong>$1</strong>');
-    processed = processed.replace(/_(.*?)_/g, '<em>$1</em>');
-    // Código inline
-    processed = processed.replace(/`([^`]+)`/g, '<code>$1</code>');
-    // Links - externos abrem em nova aba, internos são resolvidos
-    // O texto e URL já foram escapados por escapeHtml, então usamos diretamente
-    processed = processed.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, displayText, rawUrl) => {
-      if (/^(https?:|mailto:|\/\/)/i.test(rawUrl)) {
-        return `<a href="${rawUrl}" target="_blank" rel="noopener noreferrer">${displayText}</a>`;
-      }
-      // Link interno .md -> resolver para rota SPA
-      if (/\.mdx?$/i.test(rawUrl) || !rawUrl.includes('.')) {
-        const resolved = resolveMdLink(rawUrl);
-        return `<a href="${escapeAttr(resolved)}" class="internal-link">${displayText}</a>`;
-      }
-      return `<a href="${rawUrl}">${displayText}</a>`;
-    });
-    // Imagens
-    processed = processed.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_match, alt, src) => {
-      return `<img src="${src}" alt="${alt}" />`;
-    });
-    // Cross-referências - link direto para rota SPA
-    processed = processed.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_match, target, display) => {
-      const id = target.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^\w-\/]/g, '');
-      const linkText = display ? display.trim() : target.trim();
-      return `<a href="/${escapeAttr(id)}" class="internal-link">${linkText}</a>`;
-    });
-    return processed;
-  };
+  const processInlineFormatting = (text: string): string => formatInline(text, resolveMdLink);
 
   for (let i = 0; i < lines.length; i++) {
-    let line = lines[i];
+    const line = lines[i];
     const trimmed = line.trim();
 
     // Pular linhas que já são HTML de cabeçalho de seção (pré-processadas)
@@ -233,7 +207,9 @@ export function parseMarkdown(markdown: string, category?: string): string {
       flushCollapsible();
       const title = trimmed.substring(2);
       if (title.startsWith('> ')) {
-        result.push(`<details class="collapsible"><summary><h1>${processInlineFormatting(title.substring(2))}</h1></summary><div class="collapsible-content">`);
+        result.push(
+          `<details class="collapsible"><summary><h1>${processInlineFormatting(title.substring(2))}</h1></summary><div class="collapsible-content">`
+        );
         inCollapsible = true;
       } else {
         result.push(`<h1>${processInlineFormatting(title)}</h1>`);
@@ -244,7 +220,9 @@ export function parseMarkdown(markdown: string, category?: string): string {
       flushCollapsible();
       const title = trimmed.substring(3);
       if (title.startsWith('> ')) {
-        result.push(`<details class="collapsible"><summary><h2>${processInlineFormatting(title.substring(2))}</h2></summary><div class="collapsible-content">`);
+        result.push(
+          `<details class="collapsible"><summary><h2>${processInlineFormatting(title.substring(2))}</h2></summary><div class="collapsible-content">`
+        );
         inCollapsible = true;
       } else {
         result.push(`<h2>${processInlineFormatting(title)}</h2>`);
@@ -255,7 +233,9 @@ export function parseMarkdown(markdown: string, category?: string): string {
       flushCollapsible();
       const title = trimmed.substring(4);
       if (title.startsWith('> ')) {
-        result.push(`<details class="collapsible"><summary><h3>${processInlineFormatting(title.substring(2))}</h3></summary><div class="collapsible-content">`);
+        result.push(
+          `<details class="collapsible"><summary><h3>${processInlineFormatting(title.substring(2))}</h3></summary><div class="collapsible-content">`
+        );
         inCollapsible = true;
       } else {
         result.push(`<h3>${processInlineFormatting(title)}</h3>`);
@@ -266,7 +246,9 @@ export function parseMarkdown(markdown: string, category?: string): string {
       flushCollapsible();
       const title = trimmed.substring(5);
       if (title.startsWith('> ')) {
-        result.push(`<details class="collapsible"><summary><h4>${processInlineFormatting(title.substring(2))}</h4></summary><div class="collapsible-content">`);
+        result.push(
+          `<details class="collapsible"><summary><h4>${processInlineFormatting(title.substring(2))}</h4></summary><div class="collapsible-content">`
+        );
         inCollapsible = true;
       } else {
         result.push(`<h4>${processInlineFormatting(title)}</h4>`);
@@ -362,11 +344,11 @@ export function parseMarkdown(markdown: string, category?: string): string {
   if (inCollapsible) flushCollapsible();
 
   const finalResult = result.join('\n');
-  
+
   // Armazenar no cache (limitar cache a 100 entradas para evitar uso excessivo de memória)
   if (parseCache.size < 100) {
     parseCache.set(cacheKey, finalResult);
   }
-  
+
   return finalResult;
 }

@@ -13,4 +13,4 @@
 **Resistência à Magia** sim
 
 **DESCRIÇÃO**
-Esta magia funciona exatamente como a magia [Zona da Verdade](Zone of Truth.md), exceto conforme observado acima.
+Esta magia funciona exatamente como a magia [Zona da Verdade](zona-da-verdade.md), exceto conforme observado acima.

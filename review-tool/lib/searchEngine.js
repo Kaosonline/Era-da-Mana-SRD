@@ -421,7 +421,7 @@ class SearchEngine {
     const results = [];
     const normalizedTerms = terms.map(t => t.toLowerCase().replace(/\.md$/, ''));
     
-    for (const [fileKey, fileEntry] of Object.entries(this.indexer.index.files)) {
+    for (const fileEntry of Object.values(this.indexer.index.files)) {
       // Filter by category if specified
       if (category && fileEntry.category !== category) continue;
       

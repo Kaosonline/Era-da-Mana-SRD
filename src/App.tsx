@@ -35,10 +35,6 @@ function AppContent() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setSidebarOpen(false);
-  }, []);
-
-  useEffect(() => {
     const load = async () => {
       try {
         setLoading(true);
@@ -295,6 +291,9 @@ function ContentRoute({
 
   useEffect(() => {
     if (tabId) setActiveTab(tabId);
+    // setActiveTab já é idempotente (ignora a aba já ativa); incluí-lo nas
+    // dependências reexecutaria o efeito a cada mudança de tabs, sem ganho.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabId]);
 
   if (!item) {

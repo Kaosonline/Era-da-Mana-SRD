@@ -87,7 +87,7 @@ function HomePage({
       }).length;
     }
     return counts;
-  }, [allItems, allCategories, selectedCategories, spellFilters, featFilters, lowerSearchQuery]);
+  }, [allItems, allCategories, selectedCategories, spellFilters, featFilters, searchQuery, lowerSearchQuery]);
 
   const countItemsInCategory = (category: string) => {
     return categoryCounts[category] ?? 0;
@@ -183,14 +183,6 @@ function CategoryListView({
     return sorted;
   }, [filtered, category]);
 
-  useEffect(() => {
-    if (groupedItems) {
-      const collapsed: Record<string, boolean> = {};
-      for (const [group] of groupedItems) collapsed[group] = false;
-      setExpandedGroups(collapsed);
-    }
-  }, [groupedItems]);
-
   const toggleGroup = (group: string) => {
     setExpandedGroups(prev => ({ ...prev, [group]: !prev[group] }));
   };
@@ -210,8 +202,7 @@ function CategoryListView({
   };
 
   if (groupedItems) {
-    const totalExpanded = Object.values(expandedGroups).filter(Boolean).length;
-    const allExpanded = totalExpanded === groupedItems.length;
+    const allExpanded = groupedItems.every(([group]) => expandedGroups[group] === true);
 
     return (
       <div className="category-list-view">
@@ -381,8 +372,9 @@ function ContentSkeleton() {
 }
 
 function ContentArticle({ item }: { item: ContentItem }) {
-  const [content, setContent] = useState<string>(item.content || '');
-  const [loadingContent, setLoadingContent] = useState(!item.content);
+  // Conteúdo buscado sob demanda; quando o item já traz `content`, ele é
+  // usado direto e não há estado nem efeito.
+  const [fetchedContent, setFetchedContent] = useState<{ key: string; text: string } | null>(null);
   const { isFavorite, toggleFavorite } = useFavorites();
   const navigate = useNavigate();
   const contentBodyRef = useRef<HTMLDivElement>(null);
@@ -390,21 +382,20 @@ function ContentArticle({ item }: { item: ContentItem }) {
   const favoriteKey = `${item.category}/${item.id}`;
   const favorite = useMemo(() => isFavorite(favoriteKey), [favoriteKey, isFavorite]);
 
+  const itemKey = `${item.category}/${item.id}`;
+  const loadedContent = fetchedContent?.key === itemKey ? fetchedContent.text : null;
+  const content = item.content || loadedContent || '';
+  const loadingContent = !content;
+
   useEffect(() => {
-    if (item.content) {
-      setContent(item.content);
-      setLoadingContent(false);
-      return;
-    }
+    if (item.content) return;
 
     let cancelled = false;
 
     const fetchContent = async () => {
-      setLoadingContent(true);
       const rawContent = await loadContentItem(item.category, item.id, item.subcategory);
       if (!cancelled && rawContent) {
-        setContent(rawContent);
-        setLoadingContent(false);
+        setFetchedContent({ key: `${item.category}/${item.id}`, text: rawContent });
       }
     };
 
@@ -413,7 +404,7 @@ function ContentArticle({ item }: { item: ContentItem }) {
     return () => {
       cancelled = true;
     };
-  }, [item.id, item.category, item.content]);
+  }, [item.id, item.category, item.subcategory, item.content]);
 
   const handleInternalLinkClick = useCallback((e: MouseEvent) => {
     const target = e.target as HTMLElement;

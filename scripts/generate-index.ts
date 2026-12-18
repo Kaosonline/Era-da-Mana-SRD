@@ -67,8 +67,7 @@ function parseSpellMetadata(markdown: string): SpellMetadata | null {
             }
           }
         });
-      } else {
-        // @ts-ignore
+      } else if (field === 'escola' || field === 'tempoConjuracao' || field === 'duracao') {
         metadata[field] = value;
       }
     }
@@ -135,8 +134,8 @@ function parseFeatMetadata(content: string): { featType?: string; hasPrerequisit
   // O campo aparece com variações: "Tipo do talento", "Tipo de talento",
   // "Tipo do Talento", "Categoria do talento", "Tipo de habilidade", ...
   const tipoMatch =
-    content.match(/\*\*(?:Tipo|Categoria)\s+d[aeo]\s+(?:talento|habilidade)s?\*\*\s*[:\-]?\s*(.+)/i) ||
-    content.match(/\*\*(?:Tipo|Talento)\*\*\s*[:\-]?\s*(.+)/i);
+    content.match(/\*\*(?:Tipo|Categoria)\s+d[aeo]\s+(?:talento|habilidade)s?\*\*\s*[:-]?\s*(.+)/i) ||
+    content.match(/\*\*(?:Tipo|Talento)\*\*\s*[:-]?\s*(.+)/i);
   if (tipoMatch) {
     let value = tipoMatch[1].trim();
     const nextAsterisk = value.indexOf('**');

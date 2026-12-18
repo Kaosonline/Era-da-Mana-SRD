@@ -19,7 +19,6 @@ class PrecisionSearch {
     const {
       category = null,
       searchScope = 'all', // fileName | markdownTitle | content | metadata | all
-      exactPhrase = false,
       fuzzy = false,
       limit = 50,
       minScore = 1
@@ -257,7 +256,7 @@ class PrecisionSearch {
     const results = [];
     const normalizedPhrase = this.normalizeText(phrase);
 
-    for (const [fileKey, fileEntry] of Object.entries(this.indexer.index.files)) {
+    for (const fileEntry of Object.values(this.indexer.index.files)) {
       // Filtro de categoria
       if (category && fileEntry.category !== category) continue;
 

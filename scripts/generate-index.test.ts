@@ -35,7 +35,7 @@ test('generate-index gera exatamente um item por arquivo .md', () => {
   assert.ok(expected > 0, 'nenhum arquivo .md encontrado em src/content');
   assert.equal(items.length, expected, 'número de itens do índice difere do número de arquivos .md');
 
-  const ids = new Set(items.map(item => `${item.category}/${item.id}`));
+  const ids = new Set(items.map((item) => `${item.category}/${item.id}`));
   assert.equal(ids.size, items.length, 'índice contém chaves categoria/id duplicadas');
 
   for (const item of items) {

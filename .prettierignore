@@ -1,0 +1,12 @@
+# Conteúdo de regras é curado manualmente - não reformatar
+src/content/
+src/contentLoaders/
+public/content-index.json
+
+# Gerados
+dist/
+node_modules/
+review-tool/node_modules/
+package-lock.json
+review-tool/package-lock.json
+review-tool/review-progress.json
