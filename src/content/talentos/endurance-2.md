@@ -1,4 +1,4 @@
-### Resistência
+### Resistência (Mítico - Endurance)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Resistência.
 **Descrição**: Sua resistência é verdadeiramente além do normal.

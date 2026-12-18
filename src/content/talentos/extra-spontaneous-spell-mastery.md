@@ -1,4 +1,4 @@
-### Maestria de Magia Espontânea Adicional
+### Maestria de Magia Espontânea Adicional (Extra Spontaneous Spell Mastery)
 **Tipo do talento**: Geral
 **Pré-requisitos**: Recurso de classe de Maestria de Magia Espontânea do arcanista Magaambyano.
 **Descrição**: Você é capaz de conjurar espontaneamente magias que você dominou com mais frequência do que seus pares.

@@ -1,4 +1,4 @@
-### Estilo Efreet
+### Estilo Efreet (Efreeti Style)
 **Tipo do talento**: Combate
 **Pré-requisitos**: Con 13, Sab 15, Soco Elemental**, Golpe Desarmado Aprimorado, BBA +9 ou nível de monge 5.
 **Descrição**: Sua maestria do poder imprevisível das chamas permite que você desencadeie golpes queimantes que queimam seus inimigos mesmo quando você falha em fazer contato.

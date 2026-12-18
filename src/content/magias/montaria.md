@@ -9,6 +9,6 @@
 **Alcance** perto (7,5 m + 1,5 m/2 níveis)  **Efeito** uma montaria  **Duração** 2 horas/nível (D)  **Teste de Resistência** nenhum  **Resistência a Magia** não
 
 **DESCRIÇÃO**
-Você convoca um cavalo leve ou um pônei (sua escolha) para servi-lo como montaria (veja o Bestiário do Pathfinder RPG). A montaria serve de boa vontade e bem. A montaria vem com uma brida e uma sela de montaria.
+Você convoca um cavalo leve ou um pônei (sua escolha) para servi-lo como montaria. A montaria serve de boa vontade e bem. A montaria vem com uma brida e uma sela de montaria.
 
 ---

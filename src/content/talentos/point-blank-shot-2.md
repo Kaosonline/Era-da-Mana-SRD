@@ -1,4 +1,4 @@
-### Tiro Certeiro
+### Tiro Certeiro (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Tiro Certeiro.
 **Descrição**: Sua precisão com ataques à distância é incomparável no alcance ponto-em-remo.

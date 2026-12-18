@@ -1,4 +1,4 @@
-### Improved Stonecunning
+### Improved Stonecunning (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Improved StonecunningAPG.
 **Descrição**: Se você escutar com atenção, pode ouvir os segredos da pedra.

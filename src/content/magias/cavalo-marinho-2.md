@@ -1,4 +1,4 @@
-### Cavalo Marinho
+### Cavalo Marinho (Sea Steed)
 
 **Escola** Transmutação (Polimorfia); **Nível** Divino 2
 

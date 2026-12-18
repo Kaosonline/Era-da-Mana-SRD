@@ -17,7 +17,7 @@ Intoxicação: Você se sente agradavelmente intoxicado por 1 hora, como se tive
 Sonho Lúcido: Se você tomar esta panaceia dentro de 1 hora de ir dormir, você tem um sonho lúcido que está sob seu controle e dura uma hora.  
 Resistência: Você ganha um bônus de resistência +1 em testes de resistência por 1 minuto.  
 Sono: Você entra em um sono agradável e reparador por pelo menos 1 hora, a menos que seja despertado. Se você normalmente começaria a dormir neste momento, quando a panaceia terminar, você continua dormindo normalmente.  
-Sobriedade: Você fica completamente sóbrio por 1 hora, negando quaisquer penalidades em suas ações por estar bêbado (GameMastery Guide 237). Métodos mágicos e alquímicos (como detectar veneno) ainda o detectam como embriagado. O tempo sob o efeito desta panaceia não conta para o tempo necessário para ficar sóbrio (meramente adia sua intoxicação).  
+Sobriedade: Você fica completamente sóbrio por 1 hora, negando quaisquer penalidades em suas ações por estar bêbado. Métodos mágicos e alquímicos (como detectar veneno) ainda o detectam como embriagado. O tempo sob o efeito desta panaceia não conta para o tempo necessário para ficar sóbrio (meramente adia sua intoxicação). 
 Tenacidade: Você ganha 1 ponto de vida temporário por 1 minuto.  
 Vigília: Você permanece acordado por 2 horas sem sentir sono, e sem efeitos colaterais como agitação. Você ganha um bônus de resistência +5 contra magias relacionadas ao sono, como canção de ninar e sono. Este uso da panaceia meramente adia sua necessidade de dormir e não conta como descanso ou sono. Você pode usá-la múltiplas vezes em sequência, mas conforme cada efeito passa, você está tão cansado quanto estaria se não tivesse usado a panaceia.
 

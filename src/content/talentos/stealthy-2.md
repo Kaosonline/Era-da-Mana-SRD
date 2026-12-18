@@ -1,4 +1,4 @@
-### Furtivo
+### Furtivo (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Furtivo.
 **Descrição**: Sua graça e fluidez são incomparáveis.

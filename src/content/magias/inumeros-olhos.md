@@ -9,6 +9,6 @@
 **Alcance** toque  **Alvos** criatura tocada  **Duração** grown 1 hora/nível  **Teste de Resistência** Vontade anula (inofensivo)  **Resistência a Magia** sim (inofensivo)
 
 **DESCRIÇÃO**
-O alvo brota olhos extras por todo o corpo, inclusive na parte de trás da cabeça. Ele ganha visão periférica (Bestiário 2 294) e não pode ser flanqueado.
+O alvo brota olhos extras por todo o corpo, inclusive na parte de trás da cabeça. Ele ganha visão periférica e não pode ser flanqueado.
 
 ---

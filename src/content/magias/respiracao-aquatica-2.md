@@ -1,4 +1,4 @@
-### Respiração Aquática
+### Respiração Aquática (Water Breathing)
 
 **Escola** Transmutação; **Nível** Arcano 3, Divino 3
 

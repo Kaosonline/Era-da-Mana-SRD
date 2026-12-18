@@ -2,7 +2,7 @@
 **Tipo do talento**: Geral
 **Pré-requisitos**: Habilidade de adquirir um novo familiar, alinhamento compatível, nível suficientemente alto (veja abaixo).
 **Descrição**: Este talento permite que você adquira um familiar poderoso, mas apenas quando você poderia normalmente adquirir um novo familiar.
-**Benefício**: Ao escolher um familiar, as criaturas listadas abaixo também estão disponíveis para você (veja o Pathfinder RPG Bestiary para estatísticas dessas criaturas). Você pode escolher um familiar com um alinhamento até um passo afastado em cada eixo de alinhamento (leal até caótico, bom até mau).
+**Benefício**: Ao escolher um familiar, as criaturas listadas abaixo também estão disponíveis para você. Você pode escolher um familiar com um alinhamento até um passo afastado em cada eixo de alinhamento (leal até caótico, bom até mau).
 | Arcane Spellcaster Familiar | Alignment | Level |
 |---|---|---|
 | Falcão celestial¹ | Neutro e bom | 3º |

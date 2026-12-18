@@ -1,4 +1,4 @@
-### Golpe Solar
+### Golpe Solar (Sunlit Strike)
 **Tipo do talento**: Geral
 **Pré-requisitos**: Golpe Arcano, capaz de preparar ou conjurar luz solar.
 **Descrição**: Seus golpes corpo a corpo causam dano adicional a criaturas sensíveis à luz, tornando você adepto em caçar monstruosidades nojentas da noite.

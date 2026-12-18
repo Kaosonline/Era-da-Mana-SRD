@@ -1,4 +1,4 @@
-### Aptidão Mágica
+### Aptidão Mágica (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Aptidão Mágica.
 **Descrição**: Seu conhecimento dos princípios e nuances da magia vai muito além do seu treinamento.

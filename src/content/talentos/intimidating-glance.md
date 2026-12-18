@@ -1,4 +1,4 @@
-### Olhar Intimidador
+### Olhar Intimidador (Intimidating Glance)
 **Tipo do talento**: Combate
 **Pré-requisitos**: Característica de classe Olhar Hipnótico.
 **Descrição**: Seu olhar inflige medo em seus inimigos.

@@ -1,4 +1,4 @@
-### Desvio
+### Desvio (Misdirection)
 
 **Escola** Ilusão (Vislumbre); **Nível** Arcano 2
 

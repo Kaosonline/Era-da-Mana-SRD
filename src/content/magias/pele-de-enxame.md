@@ -13,10 +13,10 @@ Você converte todo o seu tecido mole em enxames de insetos ou outras criaturas 
 
 Níveis de Conjurador | Tipo(s) de Enxame
 --- | ---
-2 níveis de conjurador | Enxame de aranhas (Pathfinder Bestiary página 258)
-4 níveis de conjurador | Enxame de ratos (Bestiary 232)
-6 níveis de conjurador | Enxame de caranguejos, enxame de vespas (Bestiary 50, 275)
-8 níveis de conjurador | Enxame de centopeias, enxame de sanguessugas (Bestiary 43, 187)
-10 níveis de conjurador | Enxame de formigas-de-fogo (Bestiary 16)
+2 níveis de conjurador | Enxame de aranhas
+4 níveis de conjurador | Enxame de ratos
+6 níveis de conjurador | Enxame de caranguejos, enxame de vespas
+8 níveis de conjurador | Enxame de centopeias, enxame de sanguessugas
+10 níveis de conjurador | Enxame de formigas-de-fogo
 
 Uma vez criados, esses enxames permanecem em existência até serem destruídos ou você ordená-los a retornar ao seu corpo. Quando todos os enxames tiverem retornado ao seu corpo ou forem destruídos, sua carne se envolve novamente ao redor de seus ossos e você recupera a habilidade de agir normalmente. Se seus ossos não estiverem onde você os deixou, você deve primeiro localizá-los para recuperar o acesso ao seu corpo. Você sempre sabe se seus ossos são destruídos e sua consciência permanece no controle dos enxames até que eles também sejam destruídos (e você morra). Se você puder usar os enxames para conseguir ajuda e providenciar para que alguém repare seus ossos (usando qualquer coisa que normalmente o restauraria à vida), nesse momento você pode retornar os enxames ao seu corpo.

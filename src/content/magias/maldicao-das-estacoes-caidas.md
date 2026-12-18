@@ -9,6 +9,6 @@
 **Alcance** toque  **Área** raio de 2 milhas a partir do ponto tocado  **Duração** permanente (D)  **Teste de Resistência** nenhum  **Resistência a Magia** não
 
 **DESCRIÇÃO**
-Ao tocar o chão, você muda drasticamente o clima na área, como a maldição de clima fora de estação (veja página 145). O foco funde-se na área amaldiçoada como parte da magia e só pode ser recuperado se a maldição for removida.
+Ao tocar o chão, você muda drasticamente o clima na área, como a maldição de clima fora de estação. O foco funde-se na área amaldiçoada como parte da magia e só pode ser recuperado se a maldição for removida.
 
 ---

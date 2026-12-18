@@ -18,7 +18,7 @@ d% Seção do Labirinto
 61-80 Oásis de Repouso
 81-100 Cidade Estranha
 
-Circo: A criatura encontra-se em um circo de pesadelo de bestas gigantes, rostos pintados de forma chamativa e riso hediondo e de escárnio. A criatura deve ter sucesso em um teste de Vontade ou ganhar uma loucura menor (veja página 182). O teste usa a CD normal da loucura.
+Circo: A criatura encontra-se em um circo de pesadelo de bestas gigantes, rostos pintados de forma chamativa e riso hediondo e de escárnio. A criatura deve ter sucesso em um teste de Vontade ou ganhar uma loucura menor. O teste usa a CD normal da loucura.
 
 Floresta Assombrada: A criatura viaja por uma floresta escura de árvores agarrantes enquanto bestas sombrias espreitam na borda de sua visão. A criatura deve ter sucesso em um teste de Vontade ou ficar amedrontada por 2d4 rodadas. Este é um efeito de medo. Uma criatura amedrontada ainda pode tentar testes de Inteligência para escapar do labirinto, mas sofre 3d6 pontos de dano cortante e perfurante dos galhos das árvores.
 
@@ -26,6 +26,6 @@ Paisagem Infernal: A criatura navega por uma paisagem de fogo e paredes de pedra
 
 Oásis de Repouso: Seja aparecendo como uma clareira bela, um palácio perfumado ou um oásis literal do deserto, esta seção do labirinto é supernaturalmente pacífica, especialmente em comparação com o resto do labirinto. A criatura deve ter sucesso em um teste de Vontade ou ficar fascinada por 1 rodada. A criatura não pode tentar escapar do labirinto enquanto fascinada. Uma criatura que falhe em três testes de resistência consecutivos para essa fascinação entra em um estado de letargia e desiste de escapar do labirinto, permanecendo nesta área até a magia terminar por si só em 10 minutos (como em Labirinto).
 
-Cidade Estranha: A criatura viaja por uma cidade de arquitetura ciclópica sob um céu de cor indescritível e numerosas estrelas. A criatura deve ter sucesso em um teste de Vontade ou sofrer 2d4 pontos de dano de Sabedoria. Se sua campanha usa o sistema de sanidade (veja página 12), a criatura em vez disso sofre 2d10 pontos de dano de sanidade.
+Cidade Estranha: A criatura viaja por uma cidade de arquitetura ciclópica sob um céu de cor indescritível e numerosas estrelas. A criatura deve ter sucesso em um teste de Vontade ou sofrer 2d4 pontos de dano de Sabedoria. Se sua campanha usa o sistema de sanidade, a criatura em vez disso sofre 2d10 pontos de dano de sanidade.
 
 ---

@@ -1,4 +1,4 @@
-### Foco em Magia
+### Foco em Magia (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Foco em Magia.
 **Descrição**: Suas especializações em magia são particularmente eficazes.

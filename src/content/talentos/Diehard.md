@@ -1,4 +1,4 @@
-### Inabalável
+### Duro de Matar
 **Tipo do talento**: Geral
 **Pré-requisitos**: Resistência.
 **Descrição**: Você é particularmente difícil de matar. Não apenas suas feridas automaticamente se estabilizam quando gravemente ferido, mas você pode permanecer consciente e continuar a agir mesmo à beira da morte.

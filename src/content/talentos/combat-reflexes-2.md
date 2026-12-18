@@ -1,4 +1,4 @@
-### Reflexos de Combate
+### Reflexos de Combate (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Reflexos de Combate.
 **Descrição**: Você ataca ferozmente sempre que seu inimigo lhe dá uma abertura.

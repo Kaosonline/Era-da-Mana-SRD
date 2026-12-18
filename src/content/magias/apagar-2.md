@@ -1,4 +1,4 @@
-### Apagar
+### Apagar (Quench)
 
 **Escola** Transmutação; **Nível** Divino 3
 

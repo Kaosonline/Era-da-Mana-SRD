@@ -1,4 +1,4 @@
-### Desviar Flechas
+### Desviar Flechas (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Desviar Flechas.
 **Descrição**: Você desvia projéteis e magias de raio com habilidade extraordinária.

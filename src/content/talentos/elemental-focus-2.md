@@ -1,4 +1,4 @@
-### Foco Elemental
+### Foco Elemental (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Foco ElementalAPG.
 **Descrição**: Suas magias elementais são potentes e eficazes.

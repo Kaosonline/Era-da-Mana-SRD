@@ -1,4 +1,4 @@
-### Truque de Magia
+### Truque de Magia (Spell Trick)
 **Tipo do talento**: Geral
 **Pré-requisitos**: Habilidade de classe de truques mestrais, habilidade de conjurar magias de hipnotizador de 4º nível.
 **Descrição**: Você é capaz de tecer contingências psíquicas na mente de seu alvo.

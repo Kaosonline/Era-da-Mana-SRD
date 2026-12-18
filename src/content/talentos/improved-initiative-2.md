@@ -1,4 +1,4 @@
-### Iniciativa Aprimorada
+### Iniciativa Aprimorada (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Iniciativa Aprimorada.
 **Descrição**: Você salta para a confusão com velocidade e confiança.

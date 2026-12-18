@@ -1,4 +1,4 @@
-### Combate Montado
+### Combate Montado (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Combate Montado.
 **Descrição**: Sua habilidade em manobrar uma montaria através dos rigores do combate é praticamente incomparável.

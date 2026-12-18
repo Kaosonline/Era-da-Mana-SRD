@@ -1,4 +1,4 @@
-### Localizar Portal
+### Localizar Portal (Locate Portal)
 
 **Escola** Adivinhação; **Nível** Arcano 2, Divino 1
 

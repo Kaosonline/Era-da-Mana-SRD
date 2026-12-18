@@ -1,4 +1,4 @@
-### Resistência
+### Resistência (Mítico - Toughness)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Resistência.
 **Descrição**: Você possui resiliência e durabilidade lendárias.

@@ -1,4 +1,4 @@
-### Tiro Distante
+### Tiro Distante (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Tiro Distante.
 **Descrição**: Você faz ataques de longo alcance com notável precisão.

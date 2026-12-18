@@ -1,4 +1,4 @@
-### Possessão de Objeto
+### Possessão de Objeto (Possess Object)
 
 **Escola** Necromancia; **Nível** Arcano 5
 

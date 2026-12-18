@@ -9,6 +9,6 @@
 **Alcance** toque  **Área** raio de 8 km emanando do ponto tocado  **Duração** 1 dia (D)  **Teste de Resistência** nenhum  **Resistência a Magia** não
 
 **DESCRIÇÃO**
-Ao tocar o solo, você amaldiçoa a terra com seis perigos naturais. Isso funciona como a maldição de terreno menor, mas com os efeitos da maldição de domínio perigoso maior (ver página 145).
+Ao tocar o solo, você amaldiçoa a terra com seis perigos naturais. Isso funciona como a maldição de terreno menor, mas com os efeitos da maldição de domínio perigoso maior.
 
 ---

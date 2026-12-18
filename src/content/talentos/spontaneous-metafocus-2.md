@@ -1,4 +1,4 @@
-### Metafoco Espontâneo
+### Metafoco Espontâneo (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Metafoco EspontâneoUM.
 **Descrição**: Você aplica metamágica às suas magias com maior facilidade do que outros conjuradores espontâneos.

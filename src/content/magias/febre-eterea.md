@@ -9,6 +9,6 @@
 **Alcance** perto (7,5m + 1,5m/2 níveis)  **Alvos** uma criatura  **Duração** instantânea  **Teste de Resistência** Fortitude anula  **Resistência a Magia** sim
 
 **DESCRIÇÃO**
-O alvo adquire a enfermidade mágica Ague Etéreo (veja página 96).
+O alvo adquire a enfermidade mágica Ague Etéreo.
 
 ---

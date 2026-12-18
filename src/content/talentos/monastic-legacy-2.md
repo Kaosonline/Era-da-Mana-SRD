@@ -1,4 +1,4 @@
-### Legado Monástico
+### Legado Monástico (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Legado MonásticoUC.
 **Descrição**: Cada nova experiência o conduz mais um passo em sua senda para a iluminação.

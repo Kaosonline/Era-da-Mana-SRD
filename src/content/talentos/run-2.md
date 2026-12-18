@@ -1,4 +1,4 @@
-### Correr
+### Correr (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Correr.
 **Descrição**: Você corre com velocidade e resistência sobrenaturais.

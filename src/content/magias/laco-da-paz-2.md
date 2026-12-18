@@ -1,4 +1,4 @@
-### Laço da Paz
+### Laço da Paz (Peacebond)
 
 **Escola** Abjuração; **Nível** Arcano 1, Divino 1
 

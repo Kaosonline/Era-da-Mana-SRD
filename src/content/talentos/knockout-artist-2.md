@@ -1,4 +1,4 @@
-### Artista do Nocaute
+### Artista do Nocaute (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Artista do Nocaute (UC).
 **Descrição**: Seus socos nocauteadores são verdadeiramente poderosos.

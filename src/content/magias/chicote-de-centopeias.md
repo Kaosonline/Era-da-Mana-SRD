@@ -9,4 +9,4 @@
 **Alcance** 0 m  **Efeito** enxame em forma de chicote  **Duração** 1 rodada/nível (D (ver texto))  **Teste de Resistência** nenhum  **Resistência a Magia** sim
 
 **DESCRIÇÃO**
-Esta magia funciona como Chicote de Aranhas, exceto que convoca centopeias, e qualquer criatura que você acerte com o chicote sofre dano de enxame como se fosse atacada por um enxame de centopeias (2d6 pontos de dano mais veneno e distração, Bestiário 43). Se você transformar o chicote em um enxame de centopeias, ele tem 10 pontos de vida.
+Esta magia funciona como Chicote de Aranhas, exceto que convoca centopeias, e qualquer criatura que você acerte com o chicote sofre dano de enxame como se fosse atacada por um enxame de centopeias. Se você transformar o chicote em um enxame de centopeias, ele tem 10 pontos de vida.

@@ -1,4 +1,4 @@
-### Tiro Rápido
+### Tiro Rápido (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Tiro Rápido.
 **Descrição**: Você pode disparar várias vezes a cada rodada com incrível precisão.

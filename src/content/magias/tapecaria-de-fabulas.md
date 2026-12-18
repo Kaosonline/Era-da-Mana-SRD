@@ -13,8 +13,8 @@ A magia tece sombras e cores de seu kapenia na forma de personagens lendários d
 
 Personagem  Fonte
 Anelda a bela (ladina freelancer)  NPC Codex 147
-Velha Mãe Sapo (sapo gigante feérico)  Bestiário 3 116
+Velha Mãe Sapo (sapo gigante feérico)
 Sonorae a contadora (charlatã)  NPC Codex 29
 Vyushbaro o salvador (campeão carnavalesco)  NPC Codex 47
 Filho do Inverno (deslizamento evasivo)  NPC Codex 65
-Zykomso o escravidão (diabo barbudo)  Bestiário 73
+Zykomso o escravidão (diabo barbudo)

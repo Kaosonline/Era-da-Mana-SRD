@@ -1,4 +1,4 @@
-### Agarrar
+### Agarrar (Swipe)
 
 **Escola** Conjuração (Teletransporte); **Nível** Arcano 2
 

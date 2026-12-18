@@ -1,4 +1,4 @@
-### Desafio Heroico
+### Desafio Heroico (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Desafio Heroico (APG).
 **Descrição**: Você ignora efeitos prejudiciais que derrubariam outros.

@@ -1,4 +1,4 @@
-### Vontade de Ferro
+### Vontade de Ferro (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Vontade de Ferro.
 **Descrição**: Sua vontade é incorruptível.

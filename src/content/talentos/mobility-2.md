@@ -1,4 +1,4 @@
-### Mobilidade
+### Mobilidade (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Mobilidade.
 **Descrição**: Você aperfeiçoou sua habilidade de tecer através do campo de batalha, usando seu momentum para impulsionar-se para longe.

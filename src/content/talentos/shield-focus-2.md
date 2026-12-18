@@ -1,4 +1,4 @@
-### Foco em Escudo
+### Foco em Escudo (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Foco em Escudo.
 **Descrição**: Você é um mestre em usar seu escudo para proteção.

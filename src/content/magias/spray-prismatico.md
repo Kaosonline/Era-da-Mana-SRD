@@ -22,6 +22,6 @@ Cor do Raio (1d8) | Efeito
 7 Violeta | Enviado para outro plano (Vontade anula)
 8 | Atingido por: Role duas vezes mais, ignorando qualquer resultado "8" de dois raios
 
-* Ver venenos na página 557.
+* Ver venenos.
 
 ---

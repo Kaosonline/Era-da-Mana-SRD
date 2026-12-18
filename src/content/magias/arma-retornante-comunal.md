@@ -9,6 +9,6 @@
 **Alcance** perto (7,5m + 1,5m/2 níveis)  **Alvos** armas que possam ser arremessadas  **Duração** 1 minuto/nível  **Teste de Resistência** Vontade anula (inofensivo, objeto)  **Resistência à Magia** sim (inofensivo, objeto)
 
 **DESCRIÇÃO**
-Pela duração da magia, a arma alvo age como se tivesse a habilidade especial retornante (veja a página 471 do Livro Básico). Esta magia pode ser usada como pré-requisito para a habilidade especial retornante.
+Pela duração da magia, a arma alvo age como se tivesse a habilidade especial retornante. Esta magia pode ser usada como pré-requisito para a habilidade especial retornante.
 
 ---

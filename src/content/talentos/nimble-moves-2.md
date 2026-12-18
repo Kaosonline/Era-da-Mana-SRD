@@ -1,4 +1,4 @@
-### Movimentos Ágeis
+### Movimentos Ágeis (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Movimentos Ágeis.
 **Descrição**: Você dança através dos obstáculos com facilidade, como se eles não estivessem nem lá.

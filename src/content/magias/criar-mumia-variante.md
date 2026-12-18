@@ -9,6 +9,6 @@
 **Alcance** perto (7,5m + 1,5m/2 níveis)  **Alvos** 1 cadáver embebido em um pântano de turfa por pelo menos 24 horas  **Duração** instantânea  **Teste de Resistência** nenhum  **Resistência a Magia** não
 
 **DESCRIÇÃO**
-Este feitiço funciona como *criar morto-vivo* (Pathfinder RPG Manual Básico 262), exceto que cria uma das seguintes múmias variantes: múmia de pântano, múmia de gelo ou guardiã de túmulo osiriano.
+Este feitiço funciona como *criar morto-vivo*, exceto que cria uma das seguintes múmias variantes: múmia de pântano, múmia de gelo ou guardiã de túmulo osiriano.
 
 ---

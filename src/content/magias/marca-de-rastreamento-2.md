@@ -1,4 +1,4 @@
-### Marca De Rastreamento
+### Marca De Rastreamento (Tracking Mark)
 
 **Escola** Evocação; **Nível** Divino 1
 

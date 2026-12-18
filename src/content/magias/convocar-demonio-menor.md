@@ -9,4 +9,4 @@
 **Alcance** perto (7,5m + 1,5m/2 níveis)  **Efeito** uma criatura convocada  **Duração** 1 rodada/nível (D)  **Teste de Resistência** nenhum  **Resistência a Magia** não
 
 **DESCRIÇÃO**
-Esta magia funciona como Convocar Monstro, exceto que permite convocar um único brimorak (Lords of Chaos 56), um incubus (Bestiary 3 73), um demônio thoxel (ver página 86), 1d3 demônios schir (Bestiary 3 74) ou 1d4+1 demônios vermlek (Lords of Chaos 54).
+Esta magia funciona como Convocar Monstro, exceto que permite convocar um único brimorak (Lords of Chaos 56), um incubus, um demônio thoxel, 1d3 demônios schir ou 1d4+1 demônios vermlek (Lords of Chaos 54).

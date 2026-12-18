@@ -9,6 +9,6 @@
 **Alcance** toque  **Área** raio de 1,6 km emanando do ponto tocado  **Duração** permanente (D)  **Teste de Resistência** nenhum (ver texto da maldição)  **Resistência a Magia** não
 
 **DESCRIÇÃO**
-Ao tocar o solo, você amaldiçoa uma área para permanecer em escuridão sombria, como a maldição da noite infinita (ver página 143). O foco se funde na área amaldiçoada como parte da magia e só pode ser recuperado se a maldição for levantada.
+Ao tocar o solo, você amaldiçoa uma área para permanecer em escuridão sombria, como a maldição da noite infinita. O foco se funde na área amaldiçoada como parte da magia e só pode ser recuperado se a maldição for levantada.
 
 ---

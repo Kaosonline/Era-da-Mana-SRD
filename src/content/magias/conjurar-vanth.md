@@ -9,4 +9,4 @@
 **Alcance** perto (7,5m + 1,5m/2 níveis)  **Efeito** um psicopompo vanth convocado  **Duração** 1 rodada/nível (D)  **Teste de Resistência** nenhum  **Resistência a Magia** não
 
 **DESCRIÇÃO**
-Esta magia funciona como conjurar monstro, exceto que convoca um único psicopompo vanth. Psicopompos vanth são detalhados na página 221 de Pathfinder RPG Bestiário 4.
+Esta magia funciona como conjurar monstro, exceto que convoca um único psicopompo vanth. Psicopompos vanth são detalhados 4.

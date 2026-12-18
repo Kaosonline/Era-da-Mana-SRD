@@ -1,4 +1,4 @@
-### Ira da Medusa
+### Ira da Medusa (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Ira da Medusa.
 **Descrição**: Sua investida de ataques desarmados culmina em um único golpe atordoante.

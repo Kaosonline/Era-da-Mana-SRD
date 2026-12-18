@@ -1,4 +1,4 @@
-### Agarrar Flechas
+### Agarrar Flechas (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Agarrar Flechas.
 **Descrição**: Você pode usar as armas que agarra do ar para fazer imediatamente ataques corpo a corpo.

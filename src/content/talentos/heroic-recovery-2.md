@@ -1,4 +1,4 @@
-### Recuperação Heroica
+### Recuperação Heroica (Mítico)
 **Tipo do talento**: Mítico
 **Pré-requisitos**: Recuperação Heroica (APG).
 **Descrição**: Você pode se livrar dos efeitos de condições prejudiciais depois que elas já tenham feito efeito.
