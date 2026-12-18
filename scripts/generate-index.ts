@@ -1,4 +1,4 @@
-import { readdir, readFile, stat } from 'fs/promises';
+import { readdir, readFile, stat, mkdir, unlink } from 'fs/promises';
 import { join, relative, extname, basename, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { writeFile } from 'fs/promises';
@@ -132,7 +132,11 @@ function normalizeFeatType(raw: string): string {
 function parseFeatMetadata(content: string): { featType?: string; hasPrerequisites?: boolean } {
   const result: { featType?: string; hasPrerequisites?: boolean } = {};
   
-  const tipoMatch = content.match(/\*\*Tipo do talento\*\*\s*[:\-]?\s*(.+)/);
+  // O campo aparece com variações: "Tipo do talento", "Tipo de talento",
+  // "Tipo do Talento", "Categoria do talento", "Tipo de habilidade", ...
+  const tipoMatch =
+    content.match(/\*\*(?:Tipo|Categoria)\s+d[aeo]\s+(?:talento|habilidade)s?\*\*\s*[:\-]?\s*(.+)/i) ||
+    content.match(/\*\*(?:Tipo|Talento)\*\*\s*[:\-]?\s*(.+)/i);
   if (tipoMatch) {
     let value = tipoMatch[1].trim();
     const nextAsterisk = value.indexOf('**');
@@ -211,6 +215,59 @@ async function countMarkdownFiles(dir: string): Promise<number> {
   return count;
 }
 
+function toSlug(name: string): string {
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+// Gera um módulo de import.meta.glob por categoria. Assim o manifesto de
+// caminhos dos .md não entra no bundle principal: cada categoria só é
+// carregada quando o usuário acessa um de seus itens.
+async function generateContentLoaders(categories: string[]): Promise<void> {
+  const loadersDir = join(__dirname, '..', 'src', 'contentLoaders');
+  await mkdir(loadersDir, { recursive: true });
+
+  const entries = categories.map(category => ({ category, slug: toSlug(category) }));
+  const expected = new Set(['index.ts', ...entries.map(e => `${e.slug}.ts`)]);
+
+  for (const fileName of await readdir(loadersDir)) {
+    if (fileName.endsWith('.ts') && !expected.has(fileName)) {
+      await unlink(join(loadersDir, fileName));
+    }
+  }
+
+  const header = `// Este arquivo é gerado automaticamente por scripts/generate-index.ts
+// Não edite manualmente - suas mudanças serão sobrescritas
+`;
+
+  for (const { category, slug } of entries) {
+    const loaderContent = `${header}
+const modules = import.meta.glob('../content/${category}/**/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: false,
+}) as Record<string, () => Promise<string>>;
+
+export default modules;
+`;
+    await writeFile(join(loadersDir, `${slug}.ts`), loaderContent);
+  }
+
+  const registryContent = `${header}
+export type ContentModuleMap = Record<string, () => Promise<string>>;
+
+export const contentLoaders: Record<string, () => Promise<{ default: ContentModuleMap }>> = {
+${entries.map(({ category, slug }) => `  ${JSON.stringify(category)}: () => import('./${slug}'),`).join('\n')}
+};
+`;
+  await writeFile(join(loadersDir, 'index.ts'), registryContent);
+  console.log(`✓ Loaders de conteúdo gerados: ${entries.length} categorias`);
+}
+
 async function generateIndex() {
   try {
     console.log('Gerando índice de conteúdo...');
@@ -274,6 +331,8 @@ async function generateIndex() {
     const jsonContent = JSON.stringify({ items: indexItems });
     await writeFile(jsonOutputFile, jsonContent);
     console.log(`✓ Índice JSON gerado: ${indexItems.length} itens em ${categories.length} categorias, ${jsonContent.length} bytes`);
+
+    await generateContentLoaders(categories);
 
   } catch (error) {
     console.error('Erro ao gerar índice:', error);

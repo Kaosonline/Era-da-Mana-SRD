@@ -71,6 +71,7 @@ __pycache__/
 
 # Auto-generated content
 public/content-index.json
+src/contentLoaders/
 
 # Package management
 pnpm-lock.yaml

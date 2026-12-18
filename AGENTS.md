@@ -26,6 +26,7 @@ O usuário se comunica em português, e o conteúdo do projeto é em português,
 
 O script `generate-index` escaneia todos os arquivos `.md` em `src/content/` e gera:
 - `public/content-index.json` — Índice JSON carregado em runtime pela aplicação (`src/utils/dataLoader.ts`)
+- `src/contentLoaders/` — Um módulo `import.meta.glob` por categoria (gerado a partir das pastas), para que o manifesto de caminhos não entre no bundle principal
 
 **⚠️ Não edite `public/content-index.json` manualmente** — ele é gerado automaticamente.
 

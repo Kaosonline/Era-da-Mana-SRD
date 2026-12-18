@@ -38,7 +38,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json}'],
         // Conteúdo (chunks por categoria + índice) fica fora do precache:
         // entra no cache em runtime conforme é acessado.
-        globIgnores: ['**/content-*.js', '**/content-index.json'],
+        globIgnores: ['**/content-*.js', '**/loader-*.js', '**/content-index.json'],
         runtimeCaching: [
           {
             urlPattern: /^.*\/assets\/content-.*\.js$/i,
@@ -47,6 +47,17 @@ export default defineConfig({
               cacheName: 'content-chunks',
               expiration: {
                 maxEntries: 32,
+                maxAgeSeconds: 60 * 60 * 24 * 30
+              }
+            }
+          },
+          {
+            urlPattern: /^.*\/assets\/loader-.*\.js$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'content-loaders',
+              expiration: {
+                maxEntries: 16,
                 maxAgeSeconds: 60 * 60 * 24 * 30
               }
             }
@@ -95,6 +106,9 @@ export default defineConfig({
     })
   ],
   build: {
+    // Os chunks de conteúdo (texto bruto dos .md por categoria) passam de
+    // 2 MB por natureza; o limite evita ruído de aviso só para eles.
+    // Demais chunks ficam bem abaixo de 500 kB.
     chunkSizeWarningLimit: 4000,
     rollupOptions: {
       output: {
@@ -107,6 +121,10 @@ export default defineConfig({
               return 'router';
             }
             return 'vendor';
+          }
+          if (id.includes('src/contentLoaders/')) {
+            const fileName = id.split(/[\\/]/).pop()?.replace(/\.ts$/, '') || 'index';
+            return `loader-${fileName}`;
           }
           if (id.includes('src/content/')) {
             const parts = id.split('src/content/');

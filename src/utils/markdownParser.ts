@@ -164,7 +164,7 @@ export function parseMarkdown(markdown: string, category?: string): string {
       return `/${slug}${hashPart}`;
     }
 
-    const item = getCachedItemByTitle(pathPart);
+    const item = getCachedItemByTitle(pathPart, category);
     if (item) {
       return `/${item.category}/${item.id}${hashPart}`;
     }

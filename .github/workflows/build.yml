@@ -14,8 +14,10 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - name: Gerar índice e validar tipos/build
+      - name: Testes (índice x arquivos .md)
+        run: npm test
+      - name: Build de produção (tsc + vite)
         run: npm run build
-      - name: Conferir itens do índice
+      - name: Conferir índice no build
         run: |
           node -e "const fs=require('fs');const n=JSON.parse(fs.readFileSync('dist/content-index.json','utf8')).items.length;console.log('itens no índice:',n);if(n===0)process.exit(1)"

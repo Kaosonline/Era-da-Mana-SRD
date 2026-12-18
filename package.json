@@ -1,7 +1,7 @@
 {
   "name": "era-da-mana-srd",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "generate-index": "tsx scripts/generate-index.ts",
@@ -10,12 +10,13 @@
     "dev": "vite --host",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "test": "node --import tsx --test scripts/generate-index.test.ts",
     "import-equipamentos": "tsx scripts/import-equipamentos.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.13.2"
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@babel/core": "^8.1.8",

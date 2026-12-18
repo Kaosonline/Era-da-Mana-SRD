@@ -1,13 +1,30 @@
 import type { ContentItem } from '../types/content';
-
-const contentModules = import.meta.glob('../content/**/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: false,
-}) as Record<string, () => Promise<string>>;
+import { contentLoaders, type ContentModuleMap } from '../contentLoaders';
 
 const MAX_CACHE_SIZE = 100;
 const contentModuleCache = new Map<string, string>();
+const contentModulesByCategory = new Map<string, ContentModuleMap>();
+
+/**
+ * Carrega (uma vez por categoria) o mapa de módulos .md daquela categoria.
+ * Cada categoria é um chunk separado, então o manifesto de caminhos não
+ * pesa no bundle principal.
+ */
+async function getContentModules(category: string): Promise<ContentModuleMap> {
+  const key = category.toLowerCase();
+  const cached = contentModulesByCategory.get(key);
+  if (cached) return cached;
+
+  const loader = contentLoaders[key];
+  if (!loader) {
+    console.warn(`Nenhum loader de conteúdo para a categoria "${category}"`);
+    return {};
+  }
+
+  const mod = await loader();
+  contentModulesByCategory.set(key, mod.default);
+  return mod.default;
+}
 
 let indexCache: ContentItem[] | null = null;
 
@@ -30,8 +47,16 @@ function buildIndexLookups(items: ContentItem[]): void {
   }
 }
 
-export function getCachedItemByTitle(title: string): ContentItem | undefined {
-  return indexByTitle.get(title.toLowerCase().trim());
+export function getCachedItemByTitle(title: string, preferredCategory?: string): ContentItem | undefined {
+  const key = title.toLowerCase().trim();
+  // Títulos podem se repetir entre categorias; prioriza a categoria da página atual.
+  if (preferredCategory && indexCache) {
+    const sameCategory = indexCache.find(item =>
+      item.category === preferredCategory && item.title.toLowerCase().trim() === key
+    );
+    if (sameCategory) return sameCategory;
+  }
+  return indexByTitle.get(key);
 }
 
 export function getCachedItemById(id: string): ContentItem | undefined {
@@ -55,7 +80,7 @@ export function findFirstItemMatching(query: string): ContentItem | undefined {
  * @param subcategory Subcategoria opcional (ex: 'Armas Simples')
  * @returns Caminho do módulo ou o primeiro caminho possível se não encontrado
  */
-function buildModulePath(category: string, id: string, subcategory?: string): string {
+function buildModulePath(modules: ContentModuleMap, category: string, id: string, subcategory?: string): string {
   const possiblePaths = subcategory
     ? [
         `../content/${category}/${subcategory}/${id}.md`,
@@ -69,11 +94,11 @@ function buildModulePath(category: string, id: string, subcategory?: string): st
       ];
 
   for (const path of possiblePaths) {
-    if (contentModules[path]) return path;
+    if (modules[path]) return path;
   }
 
   // Se não encontrado, busca por correspondência aproximada
-  const allPaths = Object.keys(contentModules);
+  const allPaths = Object.keys(modules);
   const normalizedId = id.toLowerCase();
   const normalizedCategory = category.toLowerCase();
 
@@ -132,15 +157,16 @@ export async function loadContentItem(category: string, id: string, subcategory?
     return contentModuleCache.get(cacheKey) || null;
   }
 
-  const modulePath = buildModulePath(category, id, subcategory);
+  const modules = await getContentModules(category);
+  const modulePath = buildModulePath(modules, category, id, subcategory);
 
-  if (!contentModules[modulePath]) {
+  if (!modules[modulePath]) {
     console.warn(`Módulo não encontrado para ${category}/${id}`);
     return null;
   }
 
   try {
-    const source = await contentModules[modulePath]();
+    const source = await modules[modulePath]();
     contentModuleCache.set(cacheKey, source);
 
     // Limitar tamanho do cache para evitar memory leaks
@@ -167,6 +193,7 @@ export function clearContentCache(): void {
   indexByTitle = new Map();
   indexById = new Map();
   contentModuleCache.clear();
+  contentModulesByCategory.clear();
 }
 
 /**
@@ -188,6 +215,10 @@ export function getUniqueSpellValues(items: ContentItem[], field: keyof ContentI
   const values = items
     .filter(item => item.category === 'magias' && item[field])
     .map(item => String(item[field]))
+    // A escola vem com descritores (ex.: "Conjuração (Criação) [força]");
+    // as opções de filtro agrupam pela escola-base. O filtro usa includes(),
+    // então continua casando as variantes com descritor.
+    .map(value => field === 'spellSchool' ? value.replace(/\s*\[[^\]]*\]/g, '').trim() : value)
     .filter((value, index, arr) => arr.indexOf(value) === index)
     .sort((a, b) => a.localeCompare(b));
 
